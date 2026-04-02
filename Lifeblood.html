@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeStream | Bone Marrow Donor Network</title>
+    <style>
+        :root {
+            --blood-red: #b91c1c;
+            --soft-red: #fee2e2;
+            --dark: #111827;
+            --gray: #4b5563;
+            --light-gray: #f3f4f6;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            margin: 0;
+            color: var(--dark);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: var(--blood-red);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--gray);
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--blood-red);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), 
+                        url('https://images.unsplash.com/photo-1579152276508-25169992e742?auto=format&fit=crop&q=80&w=2000');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 140px 10%;
+            text-align: center;
+        }
+
+        .hero h1 { font-size: 3.5rem; margin-bottom: 1rem; }
+        .hero p { font-size: 1.3rem; max-width: 800px; margin: 0 auto 2.5rem; }
+
+        .btn {
+            background: var(--blood-red);
+            color: white;
+            padding: 15px 35px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .btn:hover { background: #991b1b; transform: translateY(-2px); box-shadow: 0 4px 15px rgba(185, 28, 28, 0.4); }
+
+        /* General Sections */
+        section { padding: 100px 10%; }
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title h2 { font-size: 2.5rem; color: var(--dark); margin-bottom: 10px; }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border: 1px solid #eee;
+        }
+
+        /* Steps */
+        .step-num {
+            background: var(--blood-red);
+            color: white;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* FAQ Section */
+        .faq-item {
+            background: var(--light-gray);
+            margin-bottom: 15px;
+            padding: 20px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        .faq-item h4 { margin: 0; color: var(--blood-red); }
+        .faq-item p { margin-top: 10px; display: none; }
+        .faq-item.active p { display: block; }
+
+        /* Forms */
+        .form-container {
+            background: white;
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .form-group { margin-bottom: 25px; }
+        label { display: block; margin-bottom: 8px; font-weight: 600; }
+        input, select, textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 60px 10%;
+        }
+        .footer-links { margin-bottom: 20px; }
+        .footer-links a { color: #9ca3af; margin: 0 15px; text-decoration: none; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .nav-links { display: none; } /* Mobile menu simplified for this example */
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#home" class="logo">🩸 LifeStream</a>
+        <div class="nav-links">
+            <a href="#about">About Us</a>
+            <a href="#faqs">FAQs</a>
+            <a href="#contact">Contact</a>
+            <a href="#register" class="btn" style="padding: 10px 20px;">Join Registry</a>
+        </div>
+    </nav>
+
+    <header class="hero" id="home">
+        <h1>Be Someone's Cure.</h1>
+        <p>Every year, thousands of patients with blood cancers like leukemia depend on finding a matching bone marrow donor. You could be the only one in the world who can save a life.</p>
+        <a href="#register" class="btn">Start Your Registration</a>
+    </header>
+
+    <section id="about">
+        <div class="section-title">
+            <h2>How It Works</h2>
+            <p>The journey from hero to lifesaver is simpler than you think.</p>
+        </div>
+        <div class="grid">
+            <div class="card">
+                <div class="step-num">1</div>
+                <h3>Join</h3>
+                <p>Register online and receive a cheek swab kit in the mail. It's 100% free and takes 30 seconds.</p>
+            </div>
+            <div class="card">
+                <div class="step-num">2</div>
+                <h3>Match</h3>
+                <p>Your DNA profile is added to the global registry. If a patient matches you, we'll reach out immediately.</p>
+            </div>
+            <div class="card">
+                <div class="step-num">3</div>
+                <h3>Donate</h3>
+                <p>90% of donations are now non-surgical (PBSC), similar to a long blood donation session.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="faqs" style="background: white;">
+        <div class="section-title">
+            <h2>Frequently Asked Questions</h2>
+        </div>
+        <div style="max-width: 800px; margin: 0 auto;">
+            <div class="faq-item" onclick="this.classList.toggle('active')">
+                <h4>Does it hurt to donate?</h4>
+                <p>Most donors experience flu-like symptoms for a few days after PBSC donation, but recover quickly. Surgical bone marrow extraction is done under anesthesia, so you feel no pain during the procedure.</p>
+            </div>
+            <div class="faq-item" onclick="this.classList.toggle('active')">
+                <h4>Who can join the registry?</h4>
+                <p>Healthy individuals between the ages of 18 and 60. Younger donors are often requested by doctors as they lead to better patient outcomes.</p>
+            </div>
+            <div class="faq-item" onclick="this.classList.toggle('active')">
+                <h4>Are there any costs?</h4>
+                <p>No. Registration and the donation process are free for the donor. Travel and medical expenses are covered by LifeStream.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="register" style="background: var(--light-gray);">
+        <div class="form-container">
+            <h2 style="text-align:center; color: var(--blood-red); margin-top: 0;">Donor Registration</h2>
+            <p style="text-align: center; margin-bottom: 30px;">Step 1: Basic Information</p>
+            <form onsubmit="alert('Thank you! Your kit is on its way.'); return false;">
+                <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="john@example.com" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Age (Must be 18-60)</label>
+                    <input type="number" min="18" max="60" placeholder="25" required>
+                </div>
+                <div class="form-group">
+                    <label>Blood Type (If known)</label>
+                    <select>
+                        <option>Unknown</option>
+                        <option>A+</option>
+                        <option>A-</option>
+                        <option>B+</option>
+                        <option>B-</option>
+                        <option>O+</option>
+                        <option>O-</option>
+                        <option>AB+</option>
+                        <option>AB-</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Order My Free Swab Kit</button>
+            </form>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="section-title">
+            <h2>Contact Us</h2>
+            <p>Have questions about the medical process? Our team is here to help.</p>
+        </div>
+        <div class="form-container" style="box-shadow: none; border: 1px solid #ddd;">
+            <form onsubmit="alert('Message sent!'); return false;">
+                <div class="form-group">
+                    <label>Subject</label>
+                    <input type="text" placeholder="Medical Inquiry / Partnership">
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea rows="5" placeholder="How can we help you today?"></textarea>
+                </div>
+                <button type="submit" class="btn">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="logo" style="justify-content: center; margin-bottom: 20px;">🩸 LifeStream</div>
+        <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#faqs">FAQs</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <p>&copy; 2026 LifeStream Bone Marrow Network. All rights reserved.</p>
